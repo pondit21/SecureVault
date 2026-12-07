@@ -119,4 +119,5 @@ PowerShell-এ project root থেকে চালান:
 
 ```powershell
 .\.venv\Scripts\python.exe -m unittest discover -s tests -v
+.\.venv\Scripts\mypy.exe app migrations tests
 ```

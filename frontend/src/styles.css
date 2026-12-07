@@ -1,0 +1,19 @@
+@import "tailwindcss";
+
+:root {
+  font-family: "Noto Sans Bengali", "Segoe UI", sans-serif;
+  color: #e8edf7;
+  background: #09111f;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+}
+
+* { box-sizing: border-box; }
+body { min-width: 320px; min-height: 100vh; margin: 0; }
+button, input, textarea { font: inherit; }
+button:focus-visible, input:focus-visible, textarea:focus-visible {
+  outline: 2px solid #55ddbd;
+  outline-offset: 2px;
+}
+::selection { color: #061512; background: #55ddbd; }

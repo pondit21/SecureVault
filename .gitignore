@@ -1,0 +1,24 @@
+# Python-generated files
+__pycache__/
+.mypy_cache/
+.pytest_cache/
+.ruff_cache/
+*.py[oc]
+build/
+dist/
+wheels/
+*.egg-info
+
+# Virtual environments
+.venv
+frontend/node_modules/
+frontend/.vite/
+.uv-cache/
+.coverage
+.coverage.*
+
+# Local secrets and vault database
+.env
+securevault.db
+securevault.db-shm
+securevault.db-wal

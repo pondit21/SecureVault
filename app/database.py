@@ -6,14 +6,17 @@ from asyncpg.pool import PoolConnectionProxy
 from .config import EXPECTED_DATABASE_NAME
 
 
-async def verify_database_target(pool: asyncpg.Pool) -> None:
+async def verify_database_target(
+    pool: asyncpg.Pool,
+    expected_database_name: str = EXPECTED_DATABASE_NAME,
+) -> None:
     async with pool.acquire() as connection:
         database_name = await connection.fetchval("SELECT current_database()")
-    if database_name != EXPECTED_DATABASE_NAME:
+    if database_name != expected_database_name:
         raise RuntimeError(
             f"Connected to PostgreSQL database {database_name!r}; "
-            f"SecureVault requires {EXPECTED_DATABASE_NAME!r}. "
-            "Update DATABASE_URL to use the correct database."
+            f"SecureVault requires {expected_database_name!r}. "
+            "Update EXPECTED_DATABASE_NAME or DATABASE_URL."
         )
 
 

@@ -20,10 +20,10 @@ class FakeConnection:
         return "DELETE 0"
 
     async def fetchrow(
-        self, query: str, client_key: str, now: datetime, window: timedelta
+        self, query: str, client_key: str, now: datetime, cutoff: datetime
     ) -> dict[str, datetime | int]:
         current = self.buckets.get(client_key)
-        if current is None or current[0] <= now - window:
+        if current is None or current[0] <= cutoff:
             current = (now, 1)
         else:
             current = (current[0], current[1] + 1)

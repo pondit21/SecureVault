@@ -38,8 +38,8 @@ async def check_rate_limit(
     async with pool.acquire() as connection:
         await connection.execute(
             "DELETE FROM securevault.login_attempts "
-            "WHERE window_started_at < $1 - INTERVAL '1 day'",
-            now,
+            "WHERE window_started_at < $1",
+            now - timedelta(days=1),
         )
         attempt = await connection.fetchrow(
             """
@@ -48,12 +48,12 @@ async def check_rate_limit(
             VALUES ($1, $2, 1)
             ON CONFLICT (client_key) DO UPDATE SET
                 window_started_at = CASE
-                    WHEN rate_limit.window_started_at <= $2 - $3
+                    WHEN rate_limit.window_started_at <= $3
                     THEN $2
                     ELSE rate_limit.window_started_at
                 END,
                 attempts = CASE
-                    WHEN rate_limit.window_started_at <= $2 - $3
+                    WHEN rate_limit.window_started_at <= $3
                     THEN 1
                     ELSE rate_limit.attempts + 1
                 END
@@ -61,7 +61,7 @@ async def check_rate_limit(
             """,
             client_key,
             now,
-            window,
+            now - window,
         )
     if attempt is None:
         raise RuntimeError("Failed to record authentication rate-limit attempt")

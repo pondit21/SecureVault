@@ -27,7 +27,7 @@ async def lifespan(application: FastAPI) -> AsyncGenerator[None, None]:
         command_timeout=15,
     )
     try:
-        await verify_database_target(pool)
+        await verify_database_target(pool, settings.expected_database_name)
         async with pool.acquire() as connection:
             await verify_database_schema(connection)
         application.state.db_pool = pool

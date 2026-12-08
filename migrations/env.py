@@ -6,14 +6,15 @@ from sqlalchemy import pool, text
 from sqlalchemy.engine import Connection, make_url
 from sqlalchemy.ext.asyncio import create_async_engine
 
-from app.config import EXPECTED_DATABASE_NAME, load_settings
+from app.config import load_settings
 
 config = context.config
 if config.config_file_name is not None:
     fileConfig(config.config_file_name)
 
 target_metadata = None
-database_url = make_url(load_settings().database_url).set(drivername="postgresql+asyncpg")
+settings = load_settings()
+database_url = make_url(settings.database_url).set(drivername="postgresql+asyncpg")
 
 
 def run_migrations_offline() -> None:
@@ -46,10 +47,10 @@ async def run_migrations_online() -> None:
     try:
         async with engine.connect() as connection:
             database_name = await connection.scalar(text("SELECT current_database()"))
-            if database_name != EXPECTED_DATABASE_NAME:
+            if database_name != settings.expected_database_name:
                 raise RuntimeError(
                     f"Connected to PostgreSQL database {database_name!r}; "
-                    f"SecureVault requires {EXPECTED_DATABASE_NAME!r}."
+                    f"SecureVault requires {settings.expected_database_name!r}."
                 )
             await connection.commit()
             await connection.execute(text("CREATE SCHEMA IF NOT EXISTS securevault"))

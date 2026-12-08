@@ -16,6 +16,9 @@ class Settings(BaseSettings):
 
     database_url: str = Field(min_length=1)
     jwt_secret_key: SecretStr = Field(min_length=32)
+    expected_database_name: str = Field(
+        default=EXPECTED_DATABASE_NAME, min_length=1
+    )
 
 
 def load_settings() -> Settings:

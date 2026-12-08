@@ -3,10 +3,11 @@ from logging.config import fileConfig
 
 from alembic import context
 from sqlalchemy import pool, text
-from sqlalchemy.engine import Connection, make_url
+from sqlalchemy.engine import Connection
 from sqlalchemy.ext.asyncio import create_async_engine
 
 from app.config import load_settings
+from app.database_url import asyncpg_database_url
 
 config = context.config
 if config.config_file_name is not None:
@@ -14,7 +15,7 @@ if config.config_file_name is not None:
 
 target_metadata = None
 settings = load_settings()
-database_url = make_url(settings.database_url).set(drivername="postgresql+asyncpg")
+database_url = asyncpg_database_url(settings.database_url)
 
 
 def run_migrations_offline() -> None:

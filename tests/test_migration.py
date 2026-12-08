@@ -5,6 +5,10 @@ from types import SimpleNamespace
 from typing import Any
 from unittest.mock import Mock
 
+from sqlalchemy.dialects.postgresql.asyncpg import PGDialect_asyncpg
+
+from app.database_url import asyncpg_database_url
+
 MIGRATION_PATH = (
     Path(__file__).resolve().parents[1]
     / "migrations"
@@ -19,6 +23,17 @@ SPEC.loader.exec_module(MIGRATION)
 
 
 class MigrationTests(unittest.TestCase):
+    def test_asyncpg_url_maps_neon_sslmode_to_ssl(self) -> None:
+        url = asyncpg_database_url(
+            "postgresql://user:pass@db.example/neondb"
+            "?sslmode=require&channel_binding=require"
+        )
+        _, connect_args = PGDialect_asyncpg().create_connect_args(url)
+
+        self.assertEqual(connect_args["ssl"], "require")
+        self.assertNotIn("sslmode", connect_args)
+        self.assertNotIn("channel_binding", connect_args)
+
     def test_initial_migration_creates_schema_and_all_tables(self) -> None:
         execute = Mock()
         MIGRATION.op = SimpleNamespace(execute=execute)

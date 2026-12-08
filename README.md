@@ -75,6 +75,9 @@ startup-এ migration চালায় না, শুধু schema আছে ক�
 Password-এ `@`, `:`, `/`, `#`, বা `%` থাকলে URL-এ ব্যবহার করার আগে encode
 করতে হবে। PostgreSQL connection না হলে বা permission না থাকলে server startup
 error দেখাবে; `DATABASE_URL` ও database permission ঠিক করে আবার চালান।
+Neon connection URL-এর `sslmode` Alembic migration-এর সময় asyncpg-এর `ssl`
+parameter-এ রূপান্তরিত হয়। SQLAlchemy asyncpg dialect-এর অসামঞ্জস্যের কারণে
+migration-এর URL থেকে `channel_binding` বাদ যায়; `ssl=require` দিয়ে TLS থাকে।
 
 তারপর browser UI খুলুন `http://127.0.0.1:8000/ui/`-এ, অথবা API documentation
 দেখুন `http://127.0.0.1:8000/docs`-এ। নতুন PostgreSQL schema-তে account fresh

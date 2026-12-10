@@ -6,7 +6,7 @@ export default defineConfig(({ command }) => ({
   base: command === "build" ? "/ui/" : "/",
   plugins: [react(), tailwindcss()],
   build: {
-    outDir: "../app/static",
+    outDir: "../backend/app/static",
     emptyOutDir: true,
   },
   server: {

@@ -10,7 +10,7 @@ from fastapi.security import HTTPAuthorizationCredentials
 from starlette.requests import Request
 from starlette.types import Scope
 
-from app.security import (
+from backend.app.security import (
     JWT_ALGORITHM,
     JWT_ISSUER,
     create_session,

@@ -2,7 +2,7 @@ import unittest
 from typing import cast
 
 import asyncpg
-from app.database import verify_database_schema, verify_database_target
+from backend.app.database import verify_database_schema, verify_database_target
 
 
 class FakeConnection:
@@ -53,7 +53,7 @@ class DatabaseTests(unittest.IsolatedAsyncioTestCase):
         await verify_database_schema(connection)
 
     async def test_schema_verification_explains_missing_migration(self) -> None:
-        with self.assertRaisesRegex(RuntimeError, "alembic upgrade head"):
+        with self.assertRaisesRegex(RuntimeError, "alembic -c backend/alembic.ini upgrade head"):
             await verify_database_schema(
                 cast(asyncpg.Connection, FakeConnection(schema_ready=False))
             )

@@ -2,13 +2,13 @@
 
 ## Code structure
 
-- `app/main.py`: FastAPI app, lifecycle, routers, static UI, health routes.
-- `app/config.py`: `.env` settings and required database name.
-- `app/database.py`: PostgreSQL schema setup and database-name check.
-- `app/schemas.py`: REST request validation models.
-- `app/security.py`: password hashing, JWT creation/verification, auth dependency.
-- `app/routes/auth.py`: register, login, and logout endpoints.
-- `app/routes/vault.py`: encrypted vault item endpoints.
+- `backend/app/main.py`: FastAPI app, lifecycle, routers, static UI, health routes.
+- `backend/app/config.py`: `.env` settings and required database name.
+- `backend/app/database.py`: PostgreSQL schema setup and database-name check.
+- `backend/app/schemas.py`: REST request validation models.
+- `backend/app/security.py`: password hashing, JWT creation/verification, auth dependency.
+- `backend/app/routes/auth.py`: register, login, and logout endpoints.
+- `backend/app/routes/vault.py`: encrypted vault item endpoints.
 - `frontend/src/App.jsx`: frontend state and vault actions.
 - `frontend/src/components/`: authentication form, vault editor, cards, and messages.
 - `frontend/src/lib/`: API client and browser encryption helpers.
@@ -29,7 +29,7 @@ npm run build
 cd ..
 ```
 
-Build output `app/static`-এ যায়, তাই FastAPI `/ui/` route থেকে UI serve করে।
+Build output `backend/app/static`-এ যায়, তাই FastAPI `/ui/` route থেকে UI serve করে।
 Development-এর জন্য `cd frontend; npm run dev` চালান; Vite `/auth` ও `/vault`
 request backend-এর `http://127.0.0.1:8000`-এ proxy করে।
 
@@ -63,11 +63,11 @@ JWT_SECRET_KEY=PASTE_YOUR_RANDOM_SECRET_HERE
 এরপর VS Code-এর PowerShell terminal-এ চালান:
 
 ```powershell
-alembic upgrade head
-uvicorn app.main:app --reload
+alembic -c backend/alembic.ini upgrade head
+uvicorn backend.app.main:app --reload
 ```
 
-আগের version চালিয়ে tables তৈরি করা database-এও প্রথমবার `alembic upgrade head`
+আগের version চালিয়ে tables তৈরি করা database-এও প্রথমবার `alembic -c backend/alembic.ini upgrade head`
 চালান। Initial migration existing SecureVault tables রেখে Alembic revision
 record তৈরি করে। পরের schema change-গুলো নতুন migration দিয়ে প্রয়োগ করুন; API
 startup-এ migration চালায় না, শুধু schema আছে কি না যাচাই করে।
@@ -122,5 +122,5 @@ PowerShell-এ project root থেকে চালান:
 
 ```powershell
 .\.venv\Scripts\python.exe -m unittest discover -s tests -v
-.\.venv\Scripts\mypy.exe app migrations tests
+.\.venv\Scripts\mypy.exe backend/app backend/migrations tests
 ```

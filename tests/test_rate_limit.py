@@ -5,7 +5,7 @@ from typing import cast
 import asyncpg
 from fastapi import HTTPException
 
-from app.routes.auth import check_rate_limit
+from backend.app.routes.auth import check_rate_limit
 
 
 class FakeConnection:

@@ -29,7 +29,7 @@ async def verify_database_schema(
     if not migration_table_exists:
         raise RuntimeError(
             "SecureVault database migrations have not been applied. "
-            "Run `alembic upgrade head` before starting the API."
+            "Run `alembic -c backend/alembic.ini upgrade head` before starting the API."
         )
     migration_applied = await connection.fetchval(
         "SELECT EXISTS (SELECT 1 FROM securevault.alembic_version)"
@@ -37,7 +37,7 @@ async def verify_database_schema(
     if not migration_applied:
         raise RuntimeError(
             "SecureVault database migrations have not been applied. "
-            "Run `alembic upgrade head` before starting the API."
+            "Run `alembic -c backend/alembic.ini upgrade head` before starting the API."
         )
     schema_ready = await connection.fetchval(
         """
@@ -70,7 +70,7 @@ async def verify_database_schema(
     if not schema_ready:
         raise RuntimeError(
             "SecureVault database schema is missing or incomplete. "
-            "Run `alembic upgrade head` before starting the API."
+            "Run `alembic -c backend/alembic.ini upgrade head` before starting the API."
         )
 
 

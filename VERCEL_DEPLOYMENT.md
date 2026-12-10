@@ -1,6 +1,6 @@
 # Deploy SecureVault on Vercel with Neon
 
-This repository serves the React app and FastAPI API from one Vercel project and one origin. The Vite production build is written to `app/static`, which FastAPI serves at `/ui/`. The API remains at `/auth` and `/vault`.
+This repository serves the React app and FastAPI API from one Vercel project and one origin. Backend code and Alembic files live in `backend/`. The Vite production build is written to `backend/app/static`, which FastAPI serves at `/ui/`. The API remains at `/auth` and `/vault`.
 
 ## Vercel project settings
 
@@ -15,7 +15,7 @@ Do not commit `.env` or paste these values into chat. Vercel’s environment var
 
 ## Database setup
 
-Run `alembic upgrade head` once against the intended Neon database before first use. The application checks that the configured database name matches `EXPECTED_DATABASE_NAME` and that the `securevault` schema has been migrated. Do not create a second Neon database for a redeploy if you need to keep existing accounts and vault items; continue using the same database URL.
+Run `alembic -c backend/alembic.ini upgrade head` once against the intended Neon database before first use. The application checks that the configured database name matches `EXPECTED_DATABASE_NAME` and that the `securevault` schema has been migrated. Do not create a second Neon database for a redeploy if you need to keep existing accounts and vault items; continue using the same database URL.
 
 ## URLs to check after deployment
 

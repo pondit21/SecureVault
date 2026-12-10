@@ -8,7 +8,7 @@ from fastapi import HTTPException
 from starlette.requests import Request
 from starlette.responses import Response
 
-from app.main import add_security_headers, health_check
+from backend.app.main import add_security_headers, health_check
 
 
 class FakeConnection:

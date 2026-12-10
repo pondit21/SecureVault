@@ -7,10 +7,11 @@ from unittest.mock import Mock
 
 from sqlalchemy.dialects.postgresql.asyncpg import PGDialect_asyncpg
 
-from app.database_url import asyncpg_database_url
+from backend.app.database_url import asyncpg_database_url
 
 MIGRATION_PATH = (
     Path(__file__).resolve().parents[1]
+    / "backend"
     / "migrations"
     / "versions"
     / "0001_initial_schema.py"

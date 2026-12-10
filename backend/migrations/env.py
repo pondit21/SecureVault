@@ -6,8 +6,8 @@ from sqlalchemy import pool, text
 from sqlalchemy.engine import Connection
 from sqlalchemy.ext.asyncio import create_async_engine
 
-from app.config import load_settings
-from app.database_url import asyncpg_database_url
+from backend.app.config import load_settings
+from backend.app.database_url import asyncpg_database_url
 
 config = context.config
 if config.config_file_name is not None:

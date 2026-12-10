@@ -27,7 +27,7 @@ plugins = ["pydantic.mypy"]
 python_version = "3.13"
 
 [tool.vercel]
-entrypoint = "app.main:app"
+entrypoint = "backend.app.main:app"
 
 [tool.vercel.scripts]
 build = "npm --prefix frontend ci && npm --prefix frontend run build"

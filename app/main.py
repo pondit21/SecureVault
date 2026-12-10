@@ -7,10 +7,11 @@ import asyncpg
 from fastapi import FastAPI, HTTPException, Request, status
 from fastapi.staticfiles import StaticFiles
 from starlette.middleware.base import RequestResponseEndpoint
-from starlette.responses import Response
+from starlette.responses import RedirectResponse, Response
 
 from .config import load_settings
 from .database import verify_database_schema, verify_database_target
+from .database_url import asyncpg_connection_dsn
 from .routes.auth import router as auth_router
 from .routes.vault import router as vault_router
 
@@ -21,7 +22,7 @@ STATIC_PATH = Path(__file__).resolve().parent / "static"
 async def lifespan(application: FastAPI) -> AsyncGenerator[None, None]:
     settings = load_settings()
     pool = await asyncpg.create_pool(
-        dsn=settings.database_url,
+        dsn=asyncpg_connection_dsn(settings.database_url),
         min_size=1,
         max_size=10,
         command_timeout=15,
@@ -72,17 +73,24 @@ async def add_security_headers(
 
 
 @app.get("/")
-def root() -> dict[str, str]:
-    return {
-        "application": "SecureVault",
-        "message": "Welcome to SecureVault API",
-        "status": "running",
-    }
+def root() -> RedirectResponse:
+    return RedirectResponse(
+        url="/ui/",
+        status_code=status.HTTP_307_TEMPORARY_REDIRECT,
+    )
 
 
 @app.get("/health/live")
 def liveness_check() -> dict[str, str]:
     return {"status": "healthy", "application": "SecureVault"}
+
+
+@app.get("/favicon.ico", include_in_schema=False)
+def favicon() -> RedirectResponse:
+    return RedirectResponse(
+        url="/ui/favicon.svg",
+        status_code=status.HTTP_307_TEMPORARY_REDIRECT,
+    )
 
 
 @app.get("/health")
